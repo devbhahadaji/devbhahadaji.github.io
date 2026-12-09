@@ -44,6 +44,11 @@ export function ProjectDetail() {
                 Open live project
               </a>
             ) : null}
+            {project.playStoreUrl ? (
+              <a href={project.playStoreUrl} target="_blank" rel="noreferrer" className="line-action focus-ring">
+                Get it on Google Play
+              </a>
+            ) : null}
             <Link to="/#contact" className="line-action focus-ring">Discuss similar work</Link>
           </div>
         </section>

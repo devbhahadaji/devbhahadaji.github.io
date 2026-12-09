@@ -4,7 +4,7 @@ import { m } from 'motion/react'
 export function ProjectCard({ project, compact = false }) {
   return (
     <Link
-      to={`/projects/${project.slug}`}
+      to={`/projects/${project.slug}/`}
       className="focus-ring group block h-full rounded-[var(--radius)]"
     >
       <m.article

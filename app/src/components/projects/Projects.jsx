@@ -80,7 +80,7 @@ function ProjectChapter({ project, index }) {
           className="project-chapter__media-wrap"
           style={{ clipPath: reduceMotion ? 'inset(0%)' : mediaClip }}
         >
-          <Link to={`/projects/${project.slug}`} className="project-chapter__media focus-ring">
+          <Link to={`/projects/${project.slug}/`} className="project-chapter__media focus-ring">
             {project.image ? (
               <m.img
                 src={project.image}
@@ -115,7 +115,12 @@ function ProjectChapter({ project, index }) {
             ))}
           </ul>
           <div className="project-chapter__links">
-            <Link to={`/projects/${project.slug}`} className="focus-ring">Case study</Link>
+            <Link to={`/projects/${project.slug}/`} className="focus-ring">Case study</Link>
+            {project.playStoreUrl ? (
+              <a href={project.playStoreUrl} target="_blank" rel="noreferrer" className="focus-ring">
+                Google Play ↗
+              </a>
+            ) : null}
             {project.demoUrl ? (
               <a href={project.demoUrl} target="_blank" rel="noreferrer" className="focus-ring">
                 Visit live site ↗
@@ -153,14 +158,19 @@ function ProjectArchive({ items }) {
               <h3>{project.title}</h3>
             </div>
             <div className="project-archive__actions">
-              <Link to={`/projects/${project.slug}`} className="focus-ring">Case study</Link>
+              <Link to={`/projects/${project.slug}/`} className="focus-ring">Case study</Link>
+              {project.playStoreUrl ? (
+                <a href={project.playStoreUrl} target="_blank" rel="noreferrer" className="focus-ring">
+                  Google Play ↗
+                </a>
+              ) : null}
               {project.demoUrl ? (
                 <a href={project.demoUrl} target="_blank" rel="noreferrer" className="focus-ring">
                   Visit ↗
                 </a>
-              ) : (
+              ) : !project.playStoreUrl ? (
                 <span>Private build</span>
-              )}
+              ) : null}
             </div>
           </m.article>
         ))}

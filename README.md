@@ -1,18 +1,22 @@
 # Shubham Bhahada — Portfolio
 
-React portfolio built with Vite and deployed to GitHub Pages at <https://devbhahadaji.github.io/>.
+React portfolio source lives in `app/`. GitHub Pages serves the built site from the repository root, so the production files at the root are generated from `app/` and committed with each release.
 
 ## Local development
 
 ```sh
+cd app
 npm ci
 npm run dev
 ```
 
-## Production build
+## Build and publish
 
 ```sh
+cd app
+npm ci
 npm run build
+cp -R dist/. ..
 ```
 
-Pushing to `main` builds the Vite app and publishes `dist/` through GitHub Actions. The `public/404.html` fallback keeps direct links to project detail pages working on GitHub Pages.
+Pushing the updated root build to `main` publishes it at <https://devbhahadaji.github.io/>. The GitHub Actions workflow also builds `app/` and uploads `app/dist` for GitHub Pages deployments.

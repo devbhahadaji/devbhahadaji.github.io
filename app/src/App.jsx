@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import {
   AnimatePresence,
@@ -16,6 +16,8 @@ import { ScrollToTop } from './components/layout/ScrollToTop'
 import { CommandPalette } from './components/layout/CommandPalette'
 import { CursorGlow } from './components/layout/CursorGlow'
 import { Home } from './pages/Home'
+import { getProjectBySlug } from './data'
+import { getProjectSeo, getHomeSeo, applyPageSeo } from './data/seo'
 
 const ProjectDetail = lazy(() =>
   import('./pages/ProjectDetail').then((module) => ({
@@ -68,6 +70,18 @@ function AnimatedRoutes() {
   )
 }
 
+function SeoManager() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const projectSlug = pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+    const project = projectSlug ? getProjectBySlug(projectSlug) : null
+    applyPageSeo(project ? getProjectSeo(project) : getHomeSeo())
+  }, [pathname])
+
+  return null
+}
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -75,6 +89,7 @@ export default function App() {
         <MotionConfig reducedMotion="user">
           <BrowserRouter>
           <LayoutGroup>
+            <SeoManager />
             <ScrollToTop />
             <ScrollProgress />
             <CursorGlow />

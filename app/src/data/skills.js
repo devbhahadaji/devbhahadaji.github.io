@@ -18,7 +18,7 @@ export const skills = [
       skill('Laravel', 94, '5+ years', ['LMS', 'Enterprise ERP']),
       skill('Node.js', 90, '5 years', ['PartPal', 'Eparhawk']),
       skill('PHP', 92, '6+ years', ['Rent-a-Lounge', 'ERP']),
-      skill('REST APIs', 94, '5+ years', ['Veda Chaksu', 'HDVowendo']),
+      skill('REST APIs', 94, '5+ years', ['Veda Chaksu', 'HDVowendo', 'ASCOMS Atishri', 'Deal Panda', '4myi']),
       skill('Python', 68, '2 years', ['Automation tools']),
       skill('Socket.io', 76, '3 years', ['Realtime dashboards']),
     ],
@@ -26,7 +26,7 @@ export const skills = [
   {
     category: 'Mobile',
     items: [
-      skill('Flutter', 91, '4 years', ['Veda Chaksu', 'HDVowendo']),
+      skill('Flutter', 91, '4 years', ['Veda Chaksu', 'HDVowendo', 'ASCOMS Atishri', 'Deal Panda', '4myi']),
       skill('Dart', 89, '4 years', ['ALTPORT', 'Tractor Service']),
       skill('Push notifications', 80, '3 years', ['HDVowendo', 'Veda Chaksu']),
       skill('Offline sync', 78, '3 years', ['Field-service apps']),
@@ -41,7 +41,7 @@ export const skills = [
       skill('AWS Lambda', 82, '3 years', ['Eparhawk']),
       skill('Docker', 78, '3 years', ['Deployment pipelines']),
       skill('Redis', 75, '3 years', ['Queues', 'Caching']),
-      skill('Firebase', 80, '4 years', ['Mobile products']),
+      skill('Firebase', 80, '4 years', ['4myi', 'Mobile products']),
     ],
   },
 ]
