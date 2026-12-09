@@ -5,6 +5,8 @@ import { Section } from '../ui/Section'
 import { SectionHeading } from '../ui/SectionHeading'
 
 function ExperienceCard({ job, expanded, onToggle, index, reduceMotion }) {
+  const hasOutcomes = job.achievements?.length > 0 || job.technologies?.length > 0
+
   return (
     <m.article
       className="experience-card"
@@ -31,30 +33,32 @@ function ExperienceCard({ job, expanded, onToggle, index, reduceMotion }) {
                 {job.company}
               </a>
             ) : job.company}
-            <span>{job.location}</span>
+            {job.location ? <span>{job.location}</span> : null}
           </p>
         </div>
-        <button
-          type="button"
-          className="experience-toggle focus-ring"
-          onClick={onToggle}
-          aria-expanded={expanded}
-          aria-controls={`experience-${job.id}`}
-        >
-          {expanded ? 'Collapse' : 'Read outcomes'}
-          <span aria-hidden>{expanded ? '−' : '+'}</span>
-        </button>
+        {hasOutcomes ? (
+          <button
+            type="button"
+            className="experience-toggle focus-ring"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            aria-controls={`experience-${job.id}`}
+          >
+            {expanded ? 'Collapse' : 'Read outcomes'}
+            <span aria-hidden>{expanded ? '−' : '+'}</span>
+          </button>
+        ) : null}
       </div>
       <p className="experience-card__summary">{job.description}</p>
       <AnimatePresence initial={false}>
-        {expanded ? (
+        {expanded && hasOutcomes ? (
           <m.div
             id={`experience-${job.id}`}
             className="experience-card__details"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.3, 1] }}
           >
             <ul>
               {job.achievements.map((item) => <li key={item}>{item}</li>)}
@@ -71,7 +75,7 @@ function ExperienceCard({ job, expanded, onToggle, index, reduceMotion }) {
 
 export function Timeline() {
   const ref = useRef(null)
-  const [openId, setOpenId] = useState(experience[0]?.id)
+  const [openId, setOpenId] = useState(experience.find((job) => job.achievements?.length)?.id)
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.78', 'end 0.28'] })
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, restDelta: 0.001 })
