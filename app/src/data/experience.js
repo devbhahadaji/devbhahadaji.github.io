@@ -1,13 +1,24 @@
 export const experience = [
   {
+    id: 'technoart',
+    position: 'Full Stack Developer',
+    company: '25 Technoart',
+    companyUrl: '',
+    duration: 'August 10, 2025 – Present',
+    location: '',
+    description: 'Current Full Stack Developer role since August 2025.',
+    achievements: [],
+    technologies: [],
+  },
+  {
     id: 'nsinfosoft',
     position: 'Full Stack Developer',
     company: 'Nsinfosoft',
     companyUrl: 'https://nsinfosoft.com',
-    duration: 'June 2024 – Present',
+    duration: 'June 2024 – September 2025',
     location: 'Jaipur, Rajasthan, India',
     description:
-      'Developing and maintaining advanced web applications using Laravel, React, and Flutter. Building scalable architectures and leading feature development across multiple client projects.',
+      'Developed and maintained web applications using Laravel, React, and Flutter across client projects.',
     achievements: [
       'Built a full-featured Learning Management System (LMS) with SCORM integration, multi-auth portals, quizzes, analytics, and eCommerce for paid courses.',
       'Developed a feature-rich eCommerce platform (Rent-a-Lounge) with dynamic product variations, booking calendar, image cropping, and review system.',
@@ -21,7 +32,7 @@ export const experience = [
     position: 'Full Stack Developer',
     company: 'Sumx Infotech',
     companyUrl: 'https://sumxinfotech.in',
-    duration: 'Jan 2023 – April 2024',
+    duration: 'January 2023 – April 2024',
     location: 'Jaipur, Rajasthan, India',
     description:
       'Worked on Node.js and React-based applications with a focus on scalability, performance, and real-time features. Designed RESTful APIs and implemented secure authentication systems.',
