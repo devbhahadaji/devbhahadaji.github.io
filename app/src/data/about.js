@@ -1,10 +1,10 @@
 export const about = {
   intro:
-    'I turn complex business workflows into clear, dependable products people can actually use.',
+    'I build web and mobile products that make everyday business workflows easier to manage.',
   details:
-    'Across Laravel platforms, React interfaces, Node.js services, and Flutter apps, I work from product logic and system architecture through the final interaction. My focus is practical: resilient software, understandable experiences, and delivery that holds up beyond the demo.',
+    'With nearly four years of professional experience, I work across Laravel platforms, React interfaces, Node.js services, and Flutter apps, from product logic and system design through delivery. I also build small-business websites, interactive Three.js experiences, and workflow automations.',
   stats: [
-    { value: 7, suffix: '+', label: 'years building' },
+    { value: 4, suffix: '', label: 'years in professional roles' },
     { value: 10, suffix: '+', label: 'products shipped' },
     { value: 12, suffix: '+', label: 'client partnerships' },
   ],
